@@ -1,1 +1,1 @@
-[[Pattern Matrhing Algorithm]]
+[[Pattern Matching Algorithm]]
