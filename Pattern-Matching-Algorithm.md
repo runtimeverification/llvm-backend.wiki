@@ -6,7 +6,7 @@ However, it has been extended with the follow-up concepts:
 * List/Map/Set patterns
 * Alias Patterns
 * Matching on string, float, boolean, fixed precision and arbitrary precision integer literals
-* Nonlinear use of variables
+* Variable bindings
 * Matching modulo sort injections
 
 Here we briefly explain at a high level how the algorithm deals with each of these concepts:
@@ -55,3 +55,25 @@ Below we define the values of the functions in the paper for list patterns:
 
 # Map patterns 
 To be continued
+
+# Variables
+
+A bound variable is like a wildcard except that it inhroduces a _variable binding_, ie, an entry in a multimap B contained within the clause for the row mapping the name of the variable to its occurrence. We also annotate each row with info on the variables used in the rhs of the row V_r, whether the row has a side condition V_s, and if it does, what variables it uses V_sv.
+
+Then we modify the right hand side of the equation in the paper describing leaf nodes as follows:
+* First we compute the list of all variable names bound to more than one occurrence BN. Then we define
+  ```
+  CC2 = CC(o, P_12..P_mn -> A_2..A_m)
+  L_11 = Leaf(a1, B[V_r][0])
+  L_12 = Function(o11' = (BN_11 = BN_12))(Switch_o11'(false:CC2;true:L_11))
+  ...
+  L_1i = Function(o1i' = (BN_1(i-1) = BN_1i))(Switch_o1i'(false:CC2;true:L_1(i-1)))
+  ...
+  L_1|BN_1| = ...
+  L_21 = L_1|BN_1|
+  L_22 = Function(o21' = (BN_21 = BN_22))(Switch_o21'(false:CC2;true:L_21))
+  ...
+  L_|BN||BN_(|BN|)| = L_penultimate = ...
+  L = if V_s exists then Function(o_final' = V_s(B[V_sv][0]))(Switch_(o_final')(0:CC2, 1:L_penultimate)) else L_penultimate
+  ```
+  (ie, we check that all the occurrences of the variable are equal, and the side condition evaluates to true, and if anything fails, we proceed trying to match the remainder of the matnix, otherwise we pass the values of the variables to the rhs.)
