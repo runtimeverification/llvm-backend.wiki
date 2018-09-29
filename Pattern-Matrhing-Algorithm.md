@@ -30,28 +30,31 @@ Below we define the values of the functions in the paper for list patterns:
 * `H(L(hd . tl)) = {List(|hd| + |tl|)}`
 * `H(L(hd _ tl)) = Union_i=0..(|hd| + |tl|){List(i)}`
 * ```
-S(List(c), P -> A): 
-p_1j            Row j
-L(hd . tl)      if c = |hd| + |tl| then hd ++ tl ++ p_2j..p_nj else no row
-L(hd _ tl)      if c >= |hd| + |tl| then hd ++ (++_i=1..(c-|hd|-|tl|){_}) ++ tl ++ p_2j..p_nj else no row
+  S(List(c), P -> A): 
+  p_1j            Row j
+  L(hd . tl)      if c = |hd| + |tl| then hd ++ tl ++ p_2j..p_nj else no row
+  L(hd _ tl)      if c >= |hd| + |tl| then hd ++ (++_i=1..(c-|hd|-|tl|){_}) ++ tl ++ p_2j..p_nj else no row
 
-Furthermore, o1 . 1 .. o1 . c represent the c elements of the list
-```
+  Furthermore, o1 . 1 .. o1 . c represent the c elements of the list
+  ```
 * ```
-D(P):
-p_1j            Row j
-L(hd . tl)      no row
-L(hd _ tl)      hd ++ (++_i=1..(LD(p_1)-|hd|-|tl|){_}) ++ tl ++ p_2j..p_nj
+  D(P):
+  p_1j            Row j
+  L(hd . tl)      no row
+  L(hd _ tl)      hd ++ (++_i=1..(LD(p_1)-|hd|-|tl|){_}) ++ tl ++ p_2j..p_nj
 
-Where LD(col) = List(LH(col) + LT(col))
-LH(col) = max(|col_L_hd|) 
-LT(col) = max(|col_L_tl|))
-(ie the length of the longest list prefix plus the longest list suffix)
-```
+  Where LD(col) = List(LH(col) + LT(col))
+  LH(col) = max(|col_L_hd|) 
+  LT(col) = max(|col_L_tl|))
+  (ie the length of the longest list prefix plus the longest list suffix)
+ ```
 * Finally, we make two amendments to the definition of CC when p_1 contains list patterns:
-  1. `CC(o, P -> A) = Function(o' = length(o_1))(Switch_o'(L))` where `o'` is a newly created unique occurrence.
-  2. `A_D = CC(o1 . 1 .. o1 . LD(p_1), D(P->A))` where o1 . 1 .. o1 . LH(p_1) are the first LH(p_1) elements of the list, and o1 . LH(p_1)+1 .. o1 . LD(p_1) are the last LT(p_1) elements of the list`
-
+  1. ```
+     CC(o, P -> A) = Function(o' = length(o_1))(Switch_o'(L))` where `o'` is a newly created unique occurrence.
+     ```
+  2. ```
+     A_D = CC(o1 . 1 .. o1 . LD(p_1), D(P->A))` where o1 . 1 .. o1 . LH(p_1) are the first LH(p_1) elements of the list, and o1 . LH(p_1)+1 .. o1 . LD(p_1) are the last LT(p_1) elements of the list
+    ```
 * One final note: the paper does not deal with variable bindings, but if a list pattern `L(hd P tl)` exists, P is bound to `o1[|hd|..|o1|-|hd|-|tl|]`
 
 # Map patterns 
