@@ -28,7 +28,7 @@ Below we define the values of the functions in the paper for list patterns:
 * `Signature(List) = Union_i=0..infinity{List(I)}`
 * `arity(List(i)) = i`
 * `H(L(hd . tl)) = {List(|hd| + |tl|)}`
-* `H(L(hd _ tl)) = Union_i=0..(|hd| + |tl|){List(i)}
+* `H(L(hd _ tl)) = Union_i=0..(|hd| + |tl|){List(i)}`
 * ```
 S(List(c), P -> A): 
 p_1j            Row j
