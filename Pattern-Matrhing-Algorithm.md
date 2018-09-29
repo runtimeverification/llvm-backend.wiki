@@ -49,12 +49,8 @@ Below we define the values of the functions in the paper for list patterns:
   (ie the length of the longest list prefix plus the longest list suffix)
   ```
 * Finally, we make two amendments to the definition of CC when p_1 contains list patterns:
-  1. ```
-     CC(o, P -> A) = Function(o' = length(o_1))(Switch_o'(L))` where `o'` is a newly created unique occurrence.
-     ```
-  2. ```
-     A_D = CC(o1 . 1 .. o1 . LD(p_1), D(P->A))` where o1 . 1 .. o1 . LH(p_1) are the first LH(p_1) elements of the list, and o1 . LH(p_1)+1 .. o1 . LD(p_1) are the last LT(p_1) elements of the list
-    ```
+  1. `CC(o, P -> A) = Function(o' = length(o_1))(Switch_o'(L))` where `o'` is a newly created unique occurrence.
+  2. `A_D = CC(o1 . 1 .. o1 . LD(p_1), D(P->A))` where `o1 . 1 .. o1 . LH(p_1)` are the first `LH(p_1)` elements of the list, and `o1 . LH(p_1)+1 .. o1 . LD(p_1)` are the last `LT(p_1)` elements of the list
 * One final note: the paper does not deal with variable bindings, but if a list pattern `L(hd P tl)` exists, P is bound to `o1[|hd|..|o1|-|hd|-|tl|]`
 
 # Map patterns 
