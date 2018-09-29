@@ -47,7 +47,7 @@ Below we define the values of the functions in the paper for list patterns:
   LH(col) = max(|col_L_hd|) 
   LT(col) = max(|col_L_tl|))
   (ie the length of the longest list prefix plus the longest list suffix)
- ```
+  ```
 * Finally, we make two amendments to the definition of CC when p_1 contains list patterns:
   1. ```
      CC(o, P -> A) = Function(o' = length(o_1))(Switch_o'(L))` where `o'` is a newly created unique occurrence.
