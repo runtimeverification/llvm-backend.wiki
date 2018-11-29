@@ -1,4 +1,4 @@
-The LLVM Backend pattern matching algorithm is based on the algorithm from Maranget's paper [Compiling Pattern Matching to Good Decision Trees](https://wwwhttp://moscova.inria.fr/~maranget/papers/ml05e-maranget.pdf).
+The LLVM Backend pattern matching algorithm is based on the algorithm from Maranget's paper [Compiling Pattern Matching to Good Decision Trees](http://moscova.inria.fr/~maranget/papers/ml05e-maranget.pdf).
 
 However, it has been extended with the follow-up concepts:
 
